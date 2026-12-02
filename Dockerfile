@@ -1,5 +1,7 @@
 FROM alpine:3.24.4
 
+LABEL version="1.0.0"
+
 RUN apk upgrade --no-cache --available \
     && apk add --no-cache \
       chromium-swiftshader \
