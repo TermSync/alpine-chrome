@@ -1,13 +1,11 @@
-FROM alpine:3.19
+FROM alpine:3.24.4
 
-# Installs latest Chromium package.
 RUN apk upgrade --no-cache --available \
     && apk add --no-cache \
       chromium-swiftshader \
-      ttf-freefont \
+      chromium \
+      font-freefont \
       font-noto-emoji \
-    && apk add --no-cache \
-      --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community \
       font-wqy-zenhei
 
 COPY local.conf /etc/fonts/local.conf
@@ -16,6 +14,7 @@ COPY local.conf /etc/fonts/local.conf
 RUN mkdir -p /usr/src/app \
     && adduser -D chrome \
     && chown -R chrome:chrome /usr/src/app
+
 # Run Chrome as non-privileged
 USER chrome
 WORKDIR /usr/src/app
